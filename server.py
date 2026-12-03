@@ -20,6 +20,14 @@ def unix_to_tcb(unix_seconds):
 def tcb_to_time(tcb_seconds):
     return TCB_EPOCH + TimeDelta(tcb_seconds, format="sec")
 
+def tcb_to_unix(tcb_seconds):
+    tcb = TCB_EPOCH + TimeDelta(
+        tcb_seconds,
+        format="sec",
+        scale="tcb"
+    )
+    return tcb.utc.unix
+
 HIST0 = unix_to_tcb(HIST0_UNIX)
 app = Flask(__name__)
 from werkzeug.middleware.proxy_fix import ProxyFix
@@ -56,7 +64,7 @@ def home():
             "declination": delta,
             "position": r.tolist(),
             "velocity": v.tolist(),
-            "time": datetime.fromtimestamp(entryid * (P0*24*3600 / 3000) + HIST0).strftime("%Y-%m-%d %H:%M:%S")}
+            "time": datetime.fromtimestamp(tcb_to_unix(entry_tcb)).strftime("%Y-%m-%d %H:%M:%S")}
 
 def convert_to_metric(r,v):
     r *= AU
