@@ -1,5 +1,7 @@
 import numpy as np
-HIST0 = -16342200
+
+HIST0_UNIX = -16342200
+# HIST0 = -16342200
 NAMES = ['x_mercury', 'vx_mercury', 'y_mercury',  'vy_mercury',  'z_mercury',  'vz_mercury',
              'x_venus',   'vx_venus',   'y_venus',     'vy_venus',    'z_venus',    'vz_venus',
              'x_earth',   'vx_earth',   'y_earth',    'vy_earth',    'z_earth',    'vz_earth',
