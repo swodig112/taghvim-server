@@ -24,7 +24,8 @@ def home():
     # return get_data(request.json)
     data = request.json
     time = date_time_to_secs(data)
-    xyz = np.array(DF[get_entry_index_by_date(time)])
+    entryid = get_entry_index_by_date(time)
+    xyz = np.array(DF[entryid])
     idx = int(data['objectName'])
     r = xyz[idx*6:(idx+1)*6]
     v = r[1::2]
@@ -39,7 +40,8 @@ def home():
     return {"rightAscension": alfa,
             "declination": delta,
             "position": r.tolist(),
-            "velocity": v.tolist()}
+            "velocity": v.tolist(),
+            "time": datetime.fromtimestamp(entryid * (P0*24*3600 / 3000) + HIST0).strftime("%Y-%m-%d %H:%M:%S")}
 
 def read_line(filename, linenumber):
     try:
