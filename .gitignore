@@ -1,2 +1,6 @@
 __pycache__/
 numerical-source/out/
+**/*.npy
+**/*.pdf
+**/*.png
+**/*.csv
